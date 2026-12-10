@@ -27,7 +27,7 @@ jobs:
             echo "::notice::Aún no hay solución .NET; se omite el build."
           fi
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         if: steps.check.outputs.exists == 'true'
         with:
           dotnet-version: '10.0.x'
