@@ -7,7 +7,7 @@ búsqueda, favoritos, solicitudes de información y moderación.
 |---|---|
 | **Stack** | C# · .NET 10 · ASP.NET Core Web API · EF Core + Npgsql · FluentValidation · xUnit · arquitectura hexagonal |
 | **Despliegue** | Azure App Service · Azure Database for PostgreSQL (`.github/workflows/deploy.yml`) |
-| **Equipo** | `dotnet` — CS-1 (auth, arquitectura), CS-2 (catálogo y búsqueda), CS-3 (universidades y portal) |
+| **Equipo** | `dotnet` — @ChrisOnfroy (CS-1: arquitectura y auth), @KevinGo24 (CS-2: catálogo y búsqueda), @juanjo2409 (CS-3: universidades y portal) |
 | **Puerto local** | 5080 (Docker) · Swagger en `/swagger` |
 | **Contrato** | [02-arquitectura.md](https://github.com/rumbo-edu/nous-docs/blob/develop/02-arquitectura.md#nous-api-core) |
 
