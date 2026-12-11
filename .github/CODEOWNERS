@@ -1,2 +1,31 @@
-*            @rumbo-edu/dotnet
-/.github/    @rumbo-edu/maintainers
+# Dueños por módulo (ver nous-docs/04-equipo-y-responsabilidades.md).
+# Si cambias algo de otro módulo, GitHub le pide revisión a su dueño.
+*                                                   @rumbo-edu/dotnet
+
+# CS-1 · Arquitectura, autenticación y usuarios
+**/Auth/                                            @ChrisOnfroy
+**/Users/                                           @ChrisOnfroy
+**/Common/                                          @ChrisOnfroy
+/src/Nous.Adapters.External/Security/               @ChrisOnfroy
+/src/Nous.Adapters.WebApi/Program.cs                @ChrisOnfroy
+/src/Nous.Adapters.WebApi/Middlewares/              @ChrisOnfroy
+/tests/Nous.ArchitectureTests/                      @ChrisOnfroy
+/src/Nous.Adapters.WebApi/Controllers/Auth*         @ChrisOnfroy
+
+# CS-2 · Catálogo y búsqueda
+**/Catalog/                                         @KevinGo24
+/src/Nous.Adapters.WebApi/Controllers/Careers*      @KevinGo24
+/src/Nous.Adapters.WebApi/Controllers/Programs*     @KevinGo24
+
+# CS-3 · Universidades, portal, solicitudes y admin
+**/Universities/                                    @juanjo2409
+**/Engagement/                                      @juanjo2409
+**/Admin/                                           @juanjo2409
+/src/Nous.Adapters.WebApi/Controllers/Me*           @juanjo2409
+/src/Nous.Adapters.WebApi/Controllers/Admin*        @juanjo2409
+/src/Nous.Adapters.WebApi/Controllers/Universities* @juanjo2409
+/src/Nous.Adapters.External/Notifications/          @juanjo2409
+
+# Compartidos: las migraciones las revisa todo el equipo C#
+**/Migrations/                                      @rumbo-edu/dotnet
+/.github/                                           @rumbo-edu/maintainers
