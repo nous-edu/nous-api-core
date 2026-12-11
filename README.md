@@ -9,7 +9,7 @@ búsqueda, favoritos, solicitudes de información y moderación.
 | **Despliegue** | Azure App Service · Azure Database for PostgreSQL (`.github/workflows/deploy.yml`) |
 | **Equipo** | `dotnet` — @ChrisOnfroy (CS-1: arquitectura y auth), @KevinGo24 (CS-2: catálogo y búsqueda), @juanjo2409 (CS-3: universidades y portal) |
 | **Puerto local** | 5080 (Docker) · Swagger en `/swagger` |
-| **Contrato** | [02-arquitectura.md](https://github.com/rumbo-edu/nous-docs/blob/develop/02-arquitectura.md#nous-api-core) |
+| **Contrato** | [02-arquitectura.md](https://github.com/nous-edu/nous-docs/blob/develop/02-arquitectura.md#nous-api-core) |
 
 ## Arquitectura hexagonal
 ```
@@ -20,7 +20,7 @@ src/Nous.Adapters.Persistence     SALIDA: EF Core + PostgreSQL (esquema core) + 
 src/Nous.Adapters.External        SALIDA: JWT, hashing, cliente de nous-notifications
 tests/                             Domain, Application (fakes), Adapters (Testcontainers), Architecture
 ```
-Guía completa con ejemplo: [03-arquitectura-hexagonal.md](https://github.com/rumbo-edu/nous-docs/blob/develop/03-arquitectura-hexagonal.md)
+Guía completa con ejemplo: [03-arquitectura-hexagonal.md](https://github.com/nous-edu/nous-docs/blob/develop/03-arquitectura-hexagonal.md)
 
 ## Correr en local
 ```bash
