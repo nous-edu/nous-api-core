@@ -1,6 +1,6 @@
 # Dueños por módulo (ver nous-docs/04-equipo-y-responsabilidades.md).
 # Si cambias algo de otro módulo, GitHub le pide revisión a su dueño.
-*                                                   @rumbo-edu/dotnet
+*                                                   @nous-edu/dotnet
 
 # CS-1 · Arquitectura, autenticación y usuarios
 **/Auth/                                            @ChrisOnfroy
@@ -27,5 +27,5 @@
 /src/Nous.Adapters.External/Notifications/          @juanjo2409
 
 # Compartidos: las migraciones las revisa todo el equipo C#
-**/Migrations/                                      @rumbo-edu/dotnet
-/.github/                                           @rumbo-edu/maintainers
+**/Migrations/                                      @nous-edu/dotnet
+/.github/                                           @nous-edu/maintainers
