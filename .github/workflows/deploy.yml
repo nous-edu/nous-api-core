@@ -32,7 +32,7 @@ jobs:
 
       - name: Publicar
         if: steps.check.outputs.go == 'true'
-        run: dotnet publish src/Rumbo.Adapters.WebApi -c Release -o out
+        run: dotnet publish src/Nous.Adapters.WebApi -c Release -o out
 
       - name: Desplegar en ${{ env.TARGET }}
         if: steps.check.outputs.go == 'true'
