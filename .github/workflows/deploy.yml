@@ -1,0 +1,43 @@
+name: Deploy a Azure
+
+on:
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      TARGET: ${{ github.ref_name == 'main' && 'producción' || 'staging' }}
+      APP_NAME: ${{ github.ref_name == 'main' && vars.AZURE_APP_NAME_PROD || vars.AZURE_APP_NAME_STAGING }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Hay código y Azure configurado?
+        id: check
+        run: |
+          if [ -z "$APP_NAME" ]; then echo "::notice::Azure aún no está configurado (falta la variable AZURE_APP_NAME_*). Se omite."; echo "go=false" >> "$GITHUB_OUTPUT"
+          elif ! find src -name '*.csproj' 2>/dev/null | grep -q .; then echo "::notice::Aún no hay proyecto .NET. Se omite."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-dotnet@v4
+        if: steps.check.outputs.go == 'true'
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publicar
+        if: steps.check.outputs.go == 'true'
+        run: dotnet publish src/Rumbo.Adapters.WebApi -c Release -o out
+
+      - name: Desplegar en ${{ env.TARGET }}
+        if: steps.check.outputs.go == 'true'
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.APP_NAME }}
+          publish-profile: ${{ github.ref_name == 'main' && secrets.AZURE_PUBLISH_PROFILE_PROD || secrets.AZURE_PUBLISH_PROFILE_STAGING }}
+          package: out
