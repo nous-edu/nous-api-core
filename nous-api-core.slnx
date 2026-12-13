@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/Nous.Adapters.External/Nous.Adapters.External.csproj" />
+  <Project Path="src/Nous.Adapters.Persistence/Nous.Adapters.Persistence.csproj" />
+  <Project Path="src/Nous.Adapters.WebApi/Nous.Adapters.WebApi.csproj" />
+  <Project Path="src/Nous.Application/Nous.Application.csproj" />
+  <Project Path="src/Nous.Domain/Nous.Domain.csproj" />
+</Solution>
