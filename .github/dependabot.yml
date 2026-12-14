@@ -5,6 +5,10 @@ updates:
     target-branch: develop
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    # Las versiones mayores (11.x) son para .NET 11: se actualizan a mano cuando el equipo cambie de .NET
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     target-branch: develop
