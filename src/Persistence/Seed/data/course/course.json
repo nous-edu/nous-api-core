@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Ingeniería de Sistemas",
+    "university": "Universidad del Norte",
+    "priceCop": 18000000,
+    "pricePeriod": "por semestre (valor de ejemplo)",
+    "status": "activo"
+  },
+  {
+    "name": "Medicina",
+    "university": "Universidad del Atlántico",
+    "priceCop": 12000000,
+    "pricePeriod": "por semestre (valor de ejemplo)",
+    "status": "activo"
+  },
+  {
+    "name": "Derecho",
+    "university": "Universidad Simón Bolívar",
+    "priceCop": 9500000,
+    "pricePeriod": "por semestre (valor de ejemplo)",
+    "status": "activo"
+  },
+  {
+    "name": "Administración de Empresas",
+    "university": "Universidad de la Costa (CUC)",
+    "priceCop": 10500000,
+    "pricePeriod": "por semestre (valor de ejemplo)",
+    "status": "pendiente"
+  },
+  {
+    "name": "Ingeniería Industrial",
+    "university": "Universidad Libre, Seccional Barranquilla",
+    "priceCop": 11000000,
+    "pricePeriod": "por semestre (valor de ejemplo)",
+    "status": "activo"
+  }
+]
