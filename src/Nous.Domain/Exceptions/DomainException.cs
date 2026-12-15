@@ -1,6 +1,6 @@
 namespace Nous.Domain.Exceptions;
 
-public class DomainException
+public class DomainException(string code, string message) : Exception(message)
 {
-    
+    public string Code { get; } = code;
 }

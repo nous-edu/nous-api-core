@@ -1,41 +1,56 @@
+using Microsoft.EntityFrameworkCore;
+using Nous.Adapters.External;
+using Nous.Adapters.Persistence;
+using Nous.Adapters.WebApi.Middlewares;
+using Nous.Adapters.WebApi.Modules.Auth;
+using Nous.Adapters.WebApi.Modules.Catalog;
+using Nous.Adapters.WebApi.Modules.Universities;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+var connectionString = builder.Configuration.GetConnectionString("Default")
+                       ?? throw new InvalidOperationException("Falta ConnectionStrings:Default (ver .env.example)");
+
+// Adaptadores de salida
+builder.Services.AddPersistence(connectionString);
+builder.Services.AddExternalAdapters();
+
+// Módulos: UNA línea por módulo. Cada dueño edita solo su archivo en Modules/<Módulo>/
+builder.Services.AddAuthModule();          // CS-1
+builder.Services.AddCatalogModule();       // CS-2
+builder.Services.AddUniversitiesModule();  // CS-3
+
+// Adaptador de entrada (HTTP)
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddHealthChecks().AddDbContextCheck<NousDbContext>();
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
+    .WithOrigins(builder.Configuration["WEB_URL"] ?? "http://localhost:3000")
+    .AllowAnyHeader()
+    .AllowAnyMethod()));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+app.UseMiddleware<ErrorHandlingMiddleware>();
+
+if (!app.Environment.IsProduction())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+app.UseCors();
+app.MapControllers();
+app.MapHealthChecks("/health");
 
-var summaries = new[]
+// Aplica las migraciones pendientes al iniciar (esquema core)
+using (var scope = app.Services.CreateScope())
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-    {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
-    })
-    .WithName("GetWeatherForecast");
+    scope.ServiceProvider.GetRequiredService<NousDbContext>().Database.Migrate();
+}
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+// Permite usar WebApplicationFactory<Program> en las pruebas de integración
+public partial class Program;

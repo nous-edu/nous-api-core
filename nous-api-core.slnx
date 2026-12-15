@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nous.Adapters.Tests/Nous.Adapters.Tests.csproj" />
+    <Project Path="tests/Nous.Application.Tests/Nous.Application.Tests.csproj" />
+    <Project Path="tests/Nous.ArchitectureTests/Nous.ArchitectureTests.csproj" />
+    <Project Path="tests/Nous.Domain.Tests/Nous.Domain.Tests.csproj" />
+  </Folder>
   <Project Path="src/Nous.Adapters.External/Nous.Adapters.External.csproj" />
   <Project Path="src/Nous.Adapters.Persistence/Nous.Adapters.Persistence.csproj" />
   <Project Path="src/Nous.Adapters.WebApi/Nous.Adapters.WebApi.csproj" />
