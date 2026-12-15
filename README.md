@@ -56,7 +56,7 @@ Al iniciar, la API aplica las migraciones pendientes.
 ### Configuración
 En local se usa `src/Nous.Adapters.WebApi/appsettings.Development.json`. `dotnet run` **no** carga el archivo `.env`; `.env.example` lista las variables de entorno disponibles, que tienen prioridad sobre `appsettings`.
  
-La cadena de conexión de desarrollo usa el puerto **5433**, pero `nous-infra` publica PostgreSQL en **5432** por defecto. Cambia `POSTGRES_PORT=5433` en `nous-infra/.env` o define la variable `ConnectionStrings__Default` con tu puerto.
+La cadena de conexión de desarrollo usa el puerto **5433**, el mismo en el que `nous-infra` publica PostgreSQL, para no chocar con un PostgreSQL instalado en el equipo. Si ya tenías `nous-infra/.env` con `POSTGRES_PORT=5432`, cámbialo a `5433` y vuelve a ejecutar `docker compose up -d postgres`.
  
 ## Comandos útiles
 Los mismos que corre el CI:
