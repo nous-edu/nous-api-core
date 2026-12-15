@@ -1,4 +1,4 @@
-namespace Nous.Domain.Exceptions;
+namespace Nous.Domain.Common;
 
 public class DomainException(string code, string message) : Exception(message)
 {

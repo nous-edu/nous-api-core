@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Nous.Domain.Exceptions;
+using Nous.Domain.Common;
 
 namespace Nous.Adapters.WebApi.Middlewares;
 

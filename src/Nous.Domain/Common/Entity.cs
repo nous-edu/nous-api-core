@@ -1,6 +1,6 @@
 namespace Nous.Domain.Common;
 
-public class Entity
+public abstract class Entity
 {
     public Guid Id { get; protected set; } = Guid.NewGuid();
 }
