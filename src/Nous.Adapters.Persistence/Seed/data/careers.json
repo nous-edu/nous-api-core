@@ -1,0 +1,22 @@
+[
+  { "id": "administracion-empresas", "name": "Administración de Empresas", "field": "Economía, administración, contaduría y afines" },
+  { "id": "arquitectura", "name": "Arquitectura", "field": "Ingeniería, arquitectura, urbanismo y afines" },
+  { "id": "musica", "name": "Música", "field": "Bellas artes" },
+  { "id": "medicina", "name": "Medicina", "field": "Ciencias de la salud" },
+  { "id": "enfermeria", "name": "Enfermería", "field": "Ciencias de la salud" },
+  { "id": "biologia", "name": "Biología", "field": "Matemáticas y ciencias naturales" },
+  { "id": "psicologia", "name": "Psicología", "field": "Ciencias sociales y humanas" },
+  { "id": "derecho", "name": "Derecho", "field": "Ciencias sociales y humanas" },
+  { "id": "ingenieria-sistemas", "name": "Ingeniería de Sistemas", "field": "Ingeniería, arquitectura, urbanismo y afines" },
+  { "id": "trabajo-social", "name": "Trabajo Social", "field": "Ciencias sociales y humanas" },
+  { "id": "negocios-internacionales", "name": "Negocios Internacionales", "field": "Economía, administración, contaduría y afines" },
+  { "id": "ingenieria-electrica", "name": "Ingeniería Eléctrica", "field": "Ingeniería, arquitectura, urbanismo y afines" },
+  { "id": "bacteriologia", "name": "Bacteriología", "field": "Ciencias de la salud" },
+  { "id": "diseno-grafico", "name": "Diseño Gráfico", "field": "Bellas artes" },
+  { "id": "contaduria-publica", "name": "Contaduría Pública", "field": "Economía, administración, contaduría y afines" },
+  { "id": "turismo", "name": "Administración de Empresas Turísticas y Hoteleras", "field": "Economía, administración, contaduría y afines" },
+  { "id": "nutricion", "name": "Nutrición y Dietética", "field": "Ciencias de la salud" },
+  { "id": "fisioterapia", "name": "Fisioterapia", "field": "Ciencias de la salud" },
+  { "id": "optometria", "name": "Optometría", "field": "Ciencias de la salud" },
+  { "id": "ingenieria-mecanica", "name": "Ingeniería Mecánica", "field": "Ingeniería, arquitectura, urbanismo y afines" }
+]

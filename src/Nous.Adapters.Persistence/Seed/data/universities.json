@@ -1,0 +1,90 @@
+[
+  {
+    "id": "universidad-del-norte",
+    "sniesCode": 1713,
+    "name": "Universidad del Norte",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Universidad privada con sede en el área metropolitana de Barranquilla y oferta de pregrados y posgrados en distintas áreas.",
+    "quality": "Acreditación institucional de alta calidad; ofrece programas con acreditación individual vigente.",
+    "status": "Approved",
+    "sourceUrl": "https://www.uninorte.edu.co/es/web/direccion-de-calidad-proyectos-academicos/programas-acreditados"
+  },
+  {
+    "id": "universidad-del-atlantico",
+    "sniesCode": 1202,
+    "name": "Universidad del Atlántico",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Universidad pública del Atlántico con oferta académica en ciencias, salud, ingeniería, educación, artes y ciencias económicas.",
+    "quality": "Acreditación institucional de alta calidad renovada por seis años en 2024.",
+    "status": "Approved",
+    "sourceUrl": "https://www.uniatlantico.edu.co/uniatlantico-recibe-renovacion-de-acreditacion-en-alta-calidad-por-seis-anos/"
+  },
+  {
+    "id": "universidad-simon-bolivar",
+    "sniesCode": 2805,
+    "name": "Universidad Simón Bolívar",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Universidad privada con programas en ciencias de la salud, ingeniería, ciencias sociales, administración y educación.",
+    "quality": "Acreditación institucional de alta calidad renovada por ocho años para el periodo 2021–2029.",
+    "status": "Approved",
+    "sourceUrl": "https://www.unisimon.edu.co/servicios/acreditaciones/121/3909"
+  },
+  {
+    "id": "universidad-de-la-costa",
+    "sniesCode": 2804,
+    "name": "Universidad de la Costa (CUC)",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Universidad privada con programas en ingeniería, arquitectura, ciencias económicas, derecho, salud y ciencias sociales.",
+    "quality": "Acreditación institucional de alta calidad renovada en 2023 por seis años.",
+    "status": "Approved",
+    "sourceUrl": "https://www.cuc.edu.co/wp-content/uploads/2025/06/3.-ESTADOS-FINANCIEROS-ANO-2024.pdf"
+  },
+  {
+    "id": "universidad-libre-barranquilla",
+    "sniesCode": 1808,
+    "name": "Universidad Libre, Seccional Barranquilla",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Seccional universitaria privada con programas presenciales en derecho, salud, ingeniería y ciencias económicas.",
+    "quality": "Acreditación institucional multicampus de alta calidad renovada por seis años en 2021.",
+    "status": "Approved",
+    "sourceUrl": "https://saces.mineducacion.gov.co/cna/Buscador/Fortalezas.php?Id=46"
+  },
+  {
+    "id": "universidad-autonoma-del-caribe",
+    "sniesCode": 1804,
+    "name": "Universidad Autónoma del Caribe",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Universidad privada de Barranquilla con programas en administración, arquitectura, diseño, comunicación e ingeniería.",
+    "quality": "Consulta la acreditación vigente de la institución y de cada programa directamente en SNIES.",
+    "status": "Approved",
+    "sourceUrl": "https://www.uac.edu.co/admisiones/valores-de-matricula-pregrados"
+  },
+  {
+    "id": "universidad-metropolitana",
+    "sniesCode": 1824,
+    "name": "Universidad Metropolitana",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Universidad privada con una oferta centrada en ciencias de la salud y programas en otras áreas profesionales.",
+    "quality": "Consulta la acreditación vigente de la institución y de cada programa directamente en SNIES.",
+    "status": "Approved",
+    "sourceUrl": "https://unimetro.edu.co/pregrados/"
+  },
+  {
+    "id": "universidad-antonio-narino",
+    "sniesCode": 1826,
+    "name": "Universidad Antonio Nariño, sede Barranquilla",
+    "city": "Barranquilla",
+    "department": "Atlántico",
+    "description": "Universidad privada con programas académicos ofrecidos en distintas sedes del país; cuenta con oferta registrada para Barranquilla.",
+    "quality": "Verifica en SNIES el reconocimiento institucional vigente y el alcance de acreditación aplicable a esta sede.",
+    "status": "Pending",
+    "sourceUrl": "https://hecaa.mineducacion.gov.co/consultaspublicas/ies"
+  }
+]
