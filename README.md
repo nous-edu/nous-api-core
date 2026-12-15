@@ -56,7 +56,7 @@ Al iniciar, la API aplica las migraciones pendientes.
 ### Configuración
 En local se usa `src/Nous.Adapters.WebApi/appsettings.Development.json`. `dotnet run` **no** carga el archivo `.env`; `.env.example` lista las variables de entorno disponibles, que tienen prioridad sobre `appsettings`.
  
-La cadena de conexión de desarrollo usa el puerto **5433**, pero `nous-infra` publica PostgreSQL en **5432** por defecto. Cambia `POSTGRES_PORT=5433` en `nous-infra/.env` o define la variable `ConnectionStrings__Default` con tu puerto.
+La cadena de conexión de desarrollo usa el puerto **5432**, el que publica `nous-infra` por defecto. Si tu PostgreSQL usa otro puerto, define la variable `ConnectionStrings__Default` con tu cadena de conexión.
  
 ## Comandos útiles
 Los mismos que corre el CI:
