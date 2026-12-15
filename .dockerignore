@@ -1,0 +1,30 @@
+# Control de versiones e instrucciones del repositorio
+.git
+.github
+AGENTS.md
+CLAUDE.md
+CONTRIBUTING.md
+README.md
+
+# Proyectos y artefactos de compilaciones locales
+tests
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/TestResults/
+**/coverage/
+**/publish/
+
+# Configuración local y secretos
+.env
+**/.env
+**/appsettings.*.local.json
+**/appsettings.Development.json
+**/secrets.json
+
+# Archivos del editor y del sistema operativo
+**/*.user
+**/*.suo
+.DS_Store
+Thumbs.db

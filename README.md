@@ -8,7 +8,7 @@ búsqueda, favoritos, solicitudes de información y moderación.
 | **Stack** | C# · .NET 10 · ASP.NET Core Web API · EF Core + Npgsql · FluentValidation · xUnit · arquitectura hexagonal |
 | **Despliegue** | Azure App Service · Azure Database for PostgreSQL (`.github/workflows/deploy.yml`) |
 | **Equipo** | `dotnet` — @ChrisOnfroy (CS-1: arquitectura y auth), @KevinGo24 (CS-2: catálogo y búsqueda), @juanjo2409 (CS-3: universidades y portal) |
-| **Puerto local** | 5076 (`dotnet run`) · 5080 (Docker, cuando exista el `Dockerfile`) |
+| **Puerto local** | 5076 (`dotnet run`) · 5080 (Docker Compose) |
 | **Contrato** | [02-arquitectura.md](https://github.com/nous-edu/nous-docs/blob/develop/02-arquitectura.md#nous-api-core) |
  
 ## Estado actual
@@ -57,6 +57,33 @@ Al iniciar, la API aplica las migraciones pendientes.
 En local se usa `src/Nous.Adapters.WebApi/appsettings.Development.json`. `dotnet run` **no** carga el archivo `.env`; `.env.example` lista las variables de entorno disponibles, que tienen prioridad sobre `appsettings`.
  
 La cadena de conexión de desarrollo usa el puerto **5433**, el mismo en el que `nous-infra` publica PostgreSQL, para no chocar con un PostgreSQL instalado en el equipo. Si ya tenías `nous-infra/.env` con `POSTGRES_PORT=5432`, cámbialo a `5433` y vuelve a ejecutar `docker compose up -d postgres`.
+
+## Correr con Docker
+El `Dockerfile` usa una compilación multi-stage: compila con `mcr.microsoft.com/dotnet/sdk:10.0` y ejecuta la API con `mcr.microsoft.com/dotnet/aspnet:10.0`. La aplicación escucha en el puerto **8080 dentro del contenedor**. El archivo `.dockerignore` excluye del contexto archivos locales, artefactos de compilación, pruebas y configuración de desarrollo que no se necesita en la imagen.
+
+Para construir la imagen manualmente, ejecuta desde la raíz de `nous-api-core`:
+
+```bash
+docker build -t nous-api-core .
+```
+
+### Integración con `nous-infra`
+Clona `nous-api-core` y `nous-infra` en carpetas hermanas, como indica el Compose de infraestructura. Desde `nous-infra`, prepara el archivo de entorno y levanta la API:
+
+```bash
+cp .env.example .env              # solo la primera vez; configura los valores locales
+docker compose --profile all up api-core
+```
+
+Compose construye la imagen desde `../nous-api-core`, inicia PostgreSQL como dependencia y conecta la API a la base de datos usando el nombre de servicio `postgres`. El puerto se publica como **5080:8080**: accede a la API en <http://localhost:5080>, Swagger en <http://localhost:5080/swagger> y salud en <http://localhost:5080/health>. El servicio `api-core` se ejecuta dentro del perfil `all`; el comando anterior selecciona la API y sus dependencias.
+
+El comando queda conectado a los logs. Para detenerlo, presiona `Ctrl+C` en esa terminal. Si lo levantaste en segundo plano o cerraste la terminal, detenlo desde `nous-infra` con:
+
+```bash
+docker compose --profile all stop api-core postgres
+```
+
+Esto detiene los contenedores y conserva los datos del volumen de PostgreSQL.
  
 ## Comandos útiles
 Los mismos que corre el CI:
