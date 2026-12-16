@@ -89,7 +89,7 @@ namespace Nous.Adapters.Persistence.Migrations
 
                     b.HasIndex("IsPublished", "City");
 
-                    b.ToTable("Programs", "core");
+                    b.ToTable("programs", "core");
                 });
 
             modelBuilder.Entity("Nous.Domain.Catalog.Career", b =>
@@ -139,7 +139,7 @@ namespace Nous.Adapters.Persistence.Migrations
                     b.HasIndex("Slug")
                         .IsUnique();
 
-                    b.ToTable("Careers", "core");
+                    b.ToTable("careers", "core");
                 });
 
             modelBuilder.Entity("Nous.Domain.Catalog.AcademicProgram", b =>

@@ -8,7 +8,7 @@ public class AcademicProgramConfiguration : IEntityTypeConfiguration<AcademicPro
 {
     public void Configure(EntityTypeBuilder<AcademicProgram> builder)
     {
-        builder.ToTable("Programs");
+        builder.ToTable("programs");
         builder.HasKey(p => p.Id);
         builder.Property(p => p.Id).ValueGeneratedNever();
 

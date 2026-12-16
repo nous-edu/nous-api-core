@@ -15,7 +15,7 @@ namespace Nous.Adapters.Persistence.Migrations
                 name: "core");
 
             migrationBuilder.CreateTable(
-                name: "Careers",
+                name: "careers",
                 schema: "core",
                 columns: table => new
                 {
@@ -30,11 +30,11 @@ namespace Nous.Adapters.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Careers", x => x.Id);
+                    table.PrimaryKey("PK_careers", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Programs",
+                name: "programs",
                 schema: "core",
                 columns: table => new
                 {
@@ -55,45 +55,45 @@ namespace Nous.Adapters.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Programs", x => x.Id);
+                    table.PrimaryKey("PK_programs", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Programs_Careers_CareerId",
+                        name: "FK_programs_careers_CareerId",
                         column: x => x.CareerId,
                         principalSchema: "core",
-                        principalTable: "Careers",
+                        principalTable: "careers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Careers_KnowledgeArea",
+                name: "IX_careers_KnowledgeArea",
                 schema: "core",
-                table: "Careers",
+                table: "careers",
                 column: "KnowledgeArea");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Careers_Slug",
+                name: "IX_careers_Slug",
                 schema: "core",
-                table: "Careers",
+                table: "careers",
                 column: "Slug",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Programs_CareerId",
+                name: "IX_programs_CareerId",
                 schema: "core",
-                table: "Programs",
+                table: "programs",
                 column: "CareerId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Programs_IsPublished_City",
+                name: "IX_programs_IsPublished_City",
                 schema: "core",
-                table: "Programs",
+                table: "programs",
                 columns: new[] { "IsPublished", "City" });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Programs_UniversityId",
+                name: "IX_programs_UniversityId",
                 schema: "core",
-                table: "Programs",
+                table: "programs",
                 column: "UniversityId");
         }
 
@@ -101,11 +101,11 @@ namespace Nous.Adapters.Persistence.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Programs",
+                name: "programs",
                 schema: "core");
 
             migrationBuilder.DropTable(
-                name: "Careers",
+                name: "careers",
                 schema: "core");
         }
     }

@@ -8,7 +8,7 @@ public class CareerConfiguration : IEntityTypeConfiguration<Career>
 {
     public void Configure(EntityTypeBuilder<Career> builder)
     {
-        builder.ToTable("Careers");
+        builder.ToTable("careers");
         builder.HasKey(c => c.Id);
         builder.Property(c => c.Id).ValueGeneratedNever();
 
