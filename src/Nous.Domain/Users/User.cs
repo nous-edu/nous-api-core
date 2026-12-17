@@ -18,4 +18,14 @@ public class User(
     public string? City { get; private set; } = string.IsNullOrWhiteSpace(city) ? null : city.Trim();
 
     public DateTimeOffset CreatedAtUtc { get; private set; } = createdAtUtc.ToUniversalTime();
+
+    /// <summary>Reconstruye un usuario ya guardado, conservando su Id.</summary>
+    public static User Restore(
+        Guid id,
+        string email,
+        string fullName,
+        Role role,
+        DateTimeOffset createdAtUtc,
+        string? city = null) =>
+        new(email, fullName, role, createdAtUtc, city) { Id = id };
 }
