@@ -12,7 +12,7 @@ búsqueda, favoritos, solicitudes de información y moderación.
 | **Contrato** | [02-arquitectura.md](https://github.com/nous-edu/nous-docs/blob/develop/02-arquitectura.md#nous-api-core) |
  
 ## Estado actual
-Está lista la base hexagonal ([#3](https://github.com/nous-edu/nous-api-core/issues/3)): EF Core con el esquema `core`, registro por módulos, manejo de errores, Swagger, `/health` y pruebas de arquitectura. Todavía no hay endpoints de negocio, autenticación ni migraciones.
+Está lista la base hexagonal ([#3](https://github.com/nous-edu/nous-api-core/issues/3)): EF Core con el esquema `core`, registro por módulos, manejo de errores, Swagger, `/health` y pruebas de arquitectura. El catálogo incluye las entidades de carreras y programas y la migración inicial `InitialCatalog`, que crea `core.careers` y `core.programs`. Las entidades y migraciones de Users y Universities/Engagement corresponden a sus respectivos equipos. Todavía no hay endpoints de negocio.
  
 ## Arquitectura hexagonal
 ```
