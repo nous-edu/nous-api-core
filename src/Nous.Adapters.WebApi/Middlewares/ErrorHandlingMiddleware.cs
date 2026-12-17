@@ -14,8 +14,11 @@ public class ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorHandling
         }
         catch (DomainException ex)
         {
-            context.Response.StatusCode = StatusCodes.Status400BadRequest;
-            await context.Response.WriteAsJsonAsync(new ProblemDetails { Status = 400, Type = ex.Code, Title = ex.Message });
+            var status = ex.Code == "invalid_credentials"
+                ? StatusCodes.Status401Unauthorized
+                : StatusCodes.Status400BadRequest;
+            context.Response.StatusCode = status;
+            await context.Response.WriteAsJsonAsync(new ProblemDetails { Status = status, Type = ex.Code, Title = ex.Message });
         }
         catch (Exception ex)
         {
