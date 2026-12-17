@@ -23,43 +23,132 @@ namespace Nous.Adapters.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Nous.Adapters.Persistence.Career", b =>
+            modelBuilder.Entity("Nous.Domain.Catalog.AcademicProgram", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("description")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<string>("AdmissionRequirements")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
 
-                    b.Property<string>("graduateProfile")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<Guid>("CareerId")
+                        .HasColumnType("uuid");
 
-                    b.Property<string>("jobField")
+                    b.Property<string>("City")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
-                    b.Property<string>("knowledgeArea")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<decimal?>("CostPerSemester")
+                        .HasPrecision(12)
+                        .HasColumnType("numeric(12,0)");
 
-                    b.Property<string>("name")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<string>("CurriculumUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
-                    b.Property<string>("riasecCodes")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<int>("DurationSemesters")
+                        .HasColumnType("integer");
 
-                    b.Property<string>("slug")
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Level")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Modality")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Schedule")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("SniesCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<Guid>("UniversityId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CareerId");
+
+                    b.HasIndex("UniversityId");
+
+                    b.HasIndex("IsPublished", "City");
+
+                    b.ToTable("programs", "core");
+                });
+
+            modelBuilder.Entity("Nous.Domain.Catalog.Career", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("GraduateProfile")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("JobField")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("KnowledgeArea")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("RiasecCodes")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KnowledgeArea");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
                     b.ToTable("careers", "core");
+                });
+
+            modelBuilder.Entity("Nous.Domain.Catalog.AcademicProgram", b =>
+                {
+                    b.HasOne("Nous.Domain.Catalog.Career", null)
+                        .WithMany()
+                        .HasForeignKey("CareerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
