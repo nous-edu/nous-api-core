@@ -1,0 +1,181 @@
+[
+  {
+    "name": "Administración de Empresas",
+    "slug": "administracion-empresas",
+    "knowledgeArea": "Economía, administración, contaduría y afines",
+    "riasecCodes": [
+      "E",
+      "C"
+    ]
+  },
+  {
+    "name": "Arquitectura",
+    "slug": "arquitectura",
+    "knowledgeArea": "Ingeniería, arquitectura, urbanismo y afines",
+    "riasecCodes": [
+      "A",
+      "I"
+    ]
+  },
+  {
+    "name": "Música",
+    "slug": "musica",
+    "knowledgeArea": "Bellas artes",
+    "riasecCodes": [
+      "A"
+    ]
+  },
+  {
+    "name": "Medicina",
+    "slug": "medicina",
+    "knowledgeArea": "Ciencias de la salud",
+    "riasecCodes": [
+      "I",
+      "S"
+    ]
+  },
+  {
+    "name": "Enfermería",
+    "slug": "enfermeria",
+    "knowledgeArea": "Ciencias de la salud",
+    "riasecCodes": [
+      "S",
+      "I"
+    ]
+  },
+  {
+    "name": "Biología",
+    "slug": "biologia",
+    "knowledgeArea": "Matemáticas y ciencias naturales",
+    "riasecCodes": [
+      "I",
+      "R"
+    ]
+  },
+  {
+    "name": "Psicología",
+    "slug": "psicologia",
+    "knowledgeArea": "Ciencias sociales y humanas",
+    "riasecCodes": [
+      "S",
+      "I"
+    ]
+  },
+  {
+    "name": "Derecho",
+    "slug": "derecho",
+    "knowledgeArea": "Ciencias sociales y humanas",
+    "riasecCodes": [
+      "E",
+      "I"
+    ]
+  },
+  {
+    "name": "Ingeniería de Sistemas",
+    "slug": "ingenieria-sistemas",
+    "knowledgeArea": "Ingeniería, arquitectura, urbanismo y afines",
+    "riasecCodes": [
+      "I",
+      "R"
+    ]
+  },
+  {
+    "name": "Trabajo Social",
+    "slug": "trabajo-social",
+    "knowledgeArea": "Ciencias sociales y humanas",
+    "riasecCodes": [
+      "S",
+      "E"
+    ]
+  },
+  {
+    "name": "Negocios Internacionales",
+    "slug": "negocios-internacionales",
+    "knowledgeArea": "Economía, administración, contaduría y afines",
+    "riasecCodes": [
+      "E",
+      "C"
+    ]
+  },
+  {
+    "name": "Ingeniería Eléctrica",
+    "slug": "ingenieria-electrica",
+    "knowledgeArea": "Ingeniería, arquitectura, urbanismo y afines",
+    "riasecCodes": [
+      "R",
+      "I"
+    ]
+  },
+  {
+    "name": "Bacteriología",
+    "slug": "bacteriologia",
+    "knowledgeArea": "Ciencias de la salud",
+    "riasecCodes": [
+      "I",
+      "R"
+    ]
+  },
+  {
+    "name": "Diseño Gráfico",
+    "slug": "diseno-grafico",
+    "knowledgeArea": "Bellas artes",
+    "riasecCodes": [
+      "A",
+      "I"
+    ]
+  },
+  {
+    "name": "Contaduría Pública",
+    "slug": "contaduria-publica",
+    "knowledgeArea": "Economía, administración, contaduría y afines",
+    "riasecCodes": [
+      "C",
+      "E"
+    ]
+  },
+  {
+    "name": "Administración de Empresas Turísticas y Hoteleras",
+    "slug": "turismo",
+    "knowledgeArea": "Economía, administración, contaduría y afines",
+    "riasecCodes": [
+      "E",
+      "S"
+    ]
+  },
+  {
+    "name": "Nutrición y Dietética",
+    "slug": "nutricion",
+    "knowledgeArea": "Ciencias de la salud",
+    "riasecCodes": [
+      "I",
+      "S"
+    ]
+  },
+  {
+    "name": "Fisioterapia",
+    "slug": "fisioterapia",
+    "knowledgeArea": "Ciencias de la salud",
+    "riasecCodes": [
+      "S",
+      "R"
+    ]
+  },
+  {
+    "name": "Optometría",
+    "slug": "optometria",
+    "knowledgeArea": "Ciencias de la salud",
+    "riasecCodes": [
+      "I",
+      "S"
+    ]
+  },
+  {
+    "name": "Ingeniería Mecánica",
+    "slug": "ingenieria-mecanica",
+    "knowledgeArea": "Ingeniería, arquitectura, urbanismo y afines",
+    "riasecCodes": [
+      "R",
+      "I"
+    ]
+  }
+]
